@@ -68,6 +68,13 @@ dialog.reg .chk input{width:auto;margin-top:4px}
 dialog.reg .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 dialog.reg .x{background:transparent;color:#003300;border:2px solid #003300}
 dialog.reg .msg{margin:0;font-size:.9rem;color:#c0392b}
+.hero.snaphero{gap:24px}
+.hero.snaphero h1{font-size:clamp(1.05rem,1.8vw,1.4rem)}
+.hero.snaphero p,.hero.snaphero p.about2{font-size:.88rem;line-height:1.6;margin:0 0 10px}
+.hero.snaphero p.about2{margin-top:10px}
+.hero.snaphero .snapad{width:min(48vw,580px)}
+.hero.snaphero .snapad p{font-size:.85rem}
+@media(max-width:760px){.hero.snaphero .snapad{width:100%}}
 </style>
 </head>
 <body>
@@ -240,9 +247,10 @@ b.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="Arrow
 <form id="regf" onsubmit="return false">
 <label>Name *<input id="rn" required autocomplete="name"></label>
 <label>Mail ID *<input id="rm" type="email" required autocomplete="email"></label>
-<label>Pincode<input id="rp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" placeholder="6 digits, details fill automatically"></label>
+<label>Country *<select id="rco" autocomplete="country-name" required></select></label>
+<label><span id="rpl">Pincode</span><input id="rp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" placeholder="6 digits, details fill automatically"></label>
 <p class="msg" id="rps" style="color:#2f5a2f;margin-top:-4px"></p>
-<label>State<select id="rs" autocomplete="address-level1"></select></label>
+<label>State<select id="rs" autocomplete="address-level1"></select><input id="rsx" autocomplete="address-level1" placeholder="State / Province" hidden></label>
 <label>City / District<input id="rcity" list="dcity" autocomplete="address-level2" placeholder="Select or type"><datalist id="dcity"></datalist></label>
 <label>Region<input id="rr" list="dreg" placeholder="Select or type"><datalist id="dreg"></datalist></label>
 <label>Phone no (optional)<input id="rt" type="tel" autocomplete="tel"></label>
@@ -302,7 +310,19 @@ if(!hit){var o=document.createElement("option");o.textContent=v;sel.appendChild(
 function uniq(a){var r=[];a.forEach(function(x){if(x&&r.indexOf(x)<0)r.push(x)});return r}
 function opts(el,a){el.innerHTML=a.map(function(x){return '<option value="'+String(x).replace(/"/g,"&quot;")+'">'}).join("")}
 var pin=g("rp"),ps=g("rps"),tok=0;
-pin.addEventListener("input",function(){var p=pin.value.replace(/\D/g,"");pin.value=p;
+var CO=["Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon","Canada","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","DR Congo","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Ivory Coast","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe","Other"];
+CO.pop();CO=CO.concat(["American Samoa","Anguilla","Aruba","Bermuda","British Virgin Islands","Cayman Islands","Cook Islands","Curacao","Falkland Islands","Faroe Islands","French Guiana","French Polynesia","Gibraltar","Greenland","Guadeloupe","Guam","Guernsey","Hong Kong","Isle of Man","Jersey","Kosovo","Macau","Martinique","Mayotte","Montserrat","New Caledonia","Niue","Northern Mariana Islands","Puerto Rico","Reunion","Saint Martin","Sint Maarten","Turks and Caicos Islands","US Virgin Islands","Western Sahara"]).sort(function(x,y){return x.localeCompare(y)});CO.push("Other");
+var co=g("rco");co.innerHTML=CO.map(function(x){return '<option'+(x==="India"?' selected':'')+'>'+x+'</option>'}).join("");
+function isIN(){return co.value==="India"}
+function stateVal(){return isIN()?g("rs").value:g("rsx").value.trim()}
+function applyCountry(){var i=isIN();
+g("rs").hidden=!i;g("rsx").hidden=i;g("rs").required=false;
+g("rpl").textContent=i?"Pincode":"Postal / ZIP code";
+pin.maxLength=i?6:12;pin.inputMode=i?"numeric":"text";
+if(i){pin.setAttribute("pattern","[0-9]{6}");pin.placeholder="6 digits, details fill automatically"}
+else{pin.removeAttribute("pattern");pin.placeholder="Postal code (optional)";ps.textContent=""}}
+co.addEventListener("change",function(){tok++;applyCountry()});applyCountry();
+pin.addEventListener("input",function(){if(!isIN())return;var p=pin.value.replace(/\D/g,"");pin.value=p;
 if(p.length!==6){ps.textContent="";return}
 var my=++tok;ps.textContent="Checking pincode...";
 fetch("https://api.postalpincode.in/pincode/"+p).then(function(r){return r.json()}).then(function(j){
@@ -319,7 +339,7 @@ if(!f.reportValidity())return;
 if(g("rh").value){d.close();return}
 var data=new URLSearchParams();
 data.set("name",g("rn").value.trim());data.set("email",g("rm").value.trim());
-data.set("pincode",g("rp").value.trim());data.set("state",g("rs").value);data.set("city",g("rcity").value.trim());data.set("region",g("rr").value.trim());
+data.set("pincode",g("rp").value.trim());data.set("country",co.value);data.set("state",stateVal());data.set("city",g("rcity").value.trim());data.set("region",g("rr").value.trim());
 data.set("phone",g("rt").value.trim());data.set("software","Pro Genuine Snap v2.18");
 data.set("time",new Date().toISOString());
 var b=g("rgo");b.disabled=true;
