@@ -75,6 +75,18 @@ dialog.reg .msg{margin:0;font-size:.9rem;color:#c0392b}
 .hero.snaphero .snapad{width:min(48vw,580px)}
 .hero.snaphero .snapad p{font-size:.85rem}
 @media(max-width:760px){.hero.snaphero .snapad{width:100%}}
+.car{position:relative}
+.car .slide{display:none}.car .slide.on{display:block;animation:cfade .6s}
+@keyframes cfade{from{opacity:.25}to{opacity:1}}
+.car .simg{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.car .cb{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,30,0,.55);color:#fff;font:700 26px/1 Arial,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px;z-index:2}
+.car .cb:hover{background:rgba(0,51,0,.9)}.car .cb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.car .prev{left:8px}.car .next{right:8px}
+.dots{display:flex;gap:8px;justify-content:center;margin:10px 0 0}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:#b9c4b9;cursor:pointer}
+.dots button[aria-current="true"]{background:#003300;transform:scale(1.25)}
+.dots button:focus-visible{outline:3px solid #003300;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.car .slide.on{animation:none}}
 </style>
 </head>
 <body>
@@ -94,10 +106,17 @@ dialog.reg .msg{margin:0;font-size:.9rem;color:#c0392b}
 <p class="about2">Since 2011, Genuine IT Solutions has been a trusted IT service provider in Rahatani, Pune. We specialise in computer hardware, networking, server management, cloud solutions, desktop support and Annual Maintenance Contracts (AMC). With 15 years of experience, we help businesses keep their IT systems secure, reliable and efficient.</p>
 </div>
 <div class="snapad" style="text-align:center">
-<a class="dl" href="downloads/ProGenuineSnap_v2.18.exe" download title="Download Pro Genuine Snap v2.18 for Windows (free)" style="display:block">
+<div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="Highlights" tabindex="0">
+<div class="slide on" data-cap="cap0"><a class="dl" href="downloads/ProGenuineSnap_v2.18.exe" download title="Download Pro Genuine Snap v2.18 for Windows (free)" style="display:block">
 <img src="images/snap_banner.png" onerror="var l=['images/snap_banner.jpg','image/snap_banner.png','image/snap_banner.jpg','images/Snap_Banner.png','images/snap_banner.jpeg'],i=+(this.dataset.i||0);if(i<l.length){this.dataset.i=i+1;this.src=l[i]}else{this.onerror=null}" alt="Pro Genuine Snap v2.18 - free screenshot and annotation tool for Windows. Download free." width="1200" height="675" style="width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.35)">
-</a>
-<p style="margin:8px 0 0;font-size:.85rem;color:var(--muted)">Free for Windows &middot; <a class="dl" href="downloads/ProGenuineSnap_v2.18.exe" download style="color:var(--accent);font-weight:600">Download (.exe)</a><br>Windows warning? Click <b>More info</b> then <b>Run anyway</b>.</p>
+</a></div>
+<div class="slide" data-cap="cap1"><img class="simg" src="images/support_banner.jpg" alt="Onsite support across Pune and Pimpri-Chinchwad. Remote support anywhere in India, unlimited for AMC clients." width="1265" height="768" loading="lazy"></div>
+<!-- To add more slides: copy a slide div above, change the image, and give it data-cap="cap1" (or a new caption). -->
+<button type="button" class="cb prev" aria-label="Previous slide">&#8249;</button><button type="button" class="cb next" aria-label="Next slide">&#8250;</button>
+</div>
+<div class="dots" id="dots"></div>
+<p class="capx" id="cap0" style="margin:8px 0 0;font-size:.85rem;color:var(--muted)">Free for Windows &middot; <a class="dl" href="downloads/ProGenuineSnap_v2.18.exe" download style="color:var(--accent);font-weight:600">Download (.exe)</a><br>Windows warning? Click <b>More info</b> then <b>Run anyway</b>.</p>
+<p class="capx" id="cap1" hidden style="margin:8px 0 0;font-size:.85rem;color:var(--muted)">Onsite support in Pune &amp; Pimpri-Chinchwad &middot; Remote support anywhere in India<br>Unlimited remote support for AMC clients.</p>
 </div>
 </div>
 <!-- SERVICE TOGGLE -->
@@ -125,42 +144,6 @@ document.getElementById(b.getAttribute("aria-controls")).classList.toggle("on",o
 tabs.forEach(function(b,i){b.addEventListener("click",function(){show(b)});
 b.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=tabs[(i+1)%tabs.length];n.focus();show(n)}})});})();
 </script>
-<!-- HEADER BANNER: Onsite / Remote support -->
-<svg class="hdrban" viewBox="0 0 1000 360" role="img" aria-label="Onsite support in Rahatani, Pune and remote support anywhere in India" style="width:100%;height:auto;display:block;border-radius:14px;margin:0 0 26px;border:1px solid var(--line)" font-family="Sora,'Noto Sans',sans-serif">
-<defs>
-<linearGradient id="hl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c4a33"/><stop offset="1" stop-color="#0d2218"/></linearGradient>
-<linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f3d4d"/><stop offset="1" stop-color="#0a1f2c"/></linearGradient>
-</defs>
-<polygon points="0,0 540,0 480,360 0,360" fill="url(#hl)"/>
-<polygon points="540,0 1000,0 1000,360 480,360" fill="url(#hr)"/>
-<line x1="540" y1="0" x2="480" y2="360" stroke="#7bb661" stroke-width="3"/>
-
-<!-- LEFT: onsite -->
-<text x="48" y="62" font-size="26" font-weight="700" fill="#e9f2ea">Onsite Support for</text>
-<g transform="translate(48,84)" fill="none" stroke="#7bb661" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 46C6 32 2 26 2 18a14 14 0 0 1 28 0c0 8-4 14-14 28z"/><circle cx="16" cy="18" r="5"/></g>
-<text x="92" y="122" font-size="42" font-weight="700" fill="#7bb661">Rahatani, Pune</text>
-<text x="50" y="156" font-size="20" fill="#a9c4b2" font-family="'Noto Sans',sans-serif">and Nearby Areas</text>
-<g fill="none" stroke="#e9f2ea" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-<rect x="60" y="195" width="150" height="100" rx="8"/><path d="M135 295v22M105 317h60"/>
-<rect x="95" y="212" width="80" height="62" rx="3" stroke="#7bb661" stroke-width="2.5"/>
-<rect x="235" y="205" width="62" height="112" rx="7"/><circle cx="266" cy="228" r="5"/><path d="M247 262h38M247 276h38M247 290h38"/>
-<g transform="translate(362,218) rotate(35)" stroke="#7bb661"><path d="M0 0v92"/><path d="M-12 -22a22 22 0 1 0 24 0l-6 10h-12z" fill="#183828"/></g>
-</g>
-
-<!-- RIGHT: remote -->
-<text x="590" y="74" font-size="38" font-weight="700" fill="#e9f2ea">Remote Support</text>
-<text x="590" y="118" font-size="30" font-weight="700" fill="#5fd0e6">Anywhere in India!</text>
-<g fill="none" stroke="#5fd0e6" stroke-width="2.5" stroke-linecap="round">
-<circle cx="760" cy="240" r="88" stroke-opacity=".9"/>
-<ellipse cx="760" cy="240" rx="40" ry="88"/><path d="M672 240h176M684 200h152M684 280h152"/>
-</g>
-<g fill="#7bb661"><circle cx="716" cy="190" r="6"/><circle cx="800" cy="205" r="6"/><circle cx="745" cy="280" r="6"/><circle cx="820" cy="270" r="6"/><circle cx="700" cy="250" r="6"/></g>
-<g stroke="#7bb661" stroke-width="2" fill="none"><path d="M716 190 800 205 820 270 745 280 700 250z"/></g>
-<g fill="none" stroke="#e9f2ea" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-<rect x="860" y="215" width="105" height="70" rx="6" fill="#0a1f2c"/><path d="M850 297h125l-8 12H858z"/>
-<path d="M887 248l-12 10 12 10M938 248l12 10-12 10M920 244l-10 28" stroke="#7bb661" stroke-width="3"/>
-</g>
-</svg>
 <div class="tiles"><div class="item"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="14" width="42" height="28" rx="3"/><path d="M4 49h56l-4 6H8z"/></svg><h3>Laptops</h3></div><div class="item"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="48" height="34" rx="3"/><path d="M32 42v9M20 55h24"/></svg><h3>Desktops</h3></div><div class="item"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="17" y="8" width="30" height="14"/><rect x="8" y="22" width="48" height="22" rx="3"/><rect x="17" y="36" width="30" height="20"/><path d="M23 44h18M23 50h12"/></svg><h3>Printers</h3></div><div class="item"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="12" r="6"/><circle cx="11" cy="52" r="6"/><circle cx="32" cy="52" r="6"/><circle cx="53" cy="52" r="6"/><path d="M32 18v28M29 17L14 46M35 17l15 29"/></svg><h3>Networking</h3></div></div>
 <div class="grid">
 <div class="item"><h3>Fast diagnosis</h3><p>Tell us the problem on WhatsApp and we will guide you on the next step.</p></div>
@@ -346,6 +329,28 @@ if(SCRIPT_URL.indexOf("http")!==0){fin();return}
 fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:data}).then(fin).catch(function(){b.disabled=false;g("rmsg").textContent="Could not save. Check internet and try again."});
 });
 })();
+</script>
+<script>
+(function(){var c=document.getElementById("car");if(!c)return;
+var sl=[].slice.call(c.querySelectorAll(".slide")),dots=document.getElementById("dots"),i=0,t=null,DELAY=5000;
+if(sl.length<2){c.querySelectorAll(".cb").forEach(function(b){b.hidden=true});return}
+sl.forEach(function(_,k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Go to slide "+(k+1));b.onclick=function(){go(k);play()};dots.appendChild(b)});
+var db=dots.children;
+function go(n){i=(n+sl.length)%sl.length;
+sl.forEach(function(x,k){x.classList.toggle("on",k===i)});
+for(var k=0;k<db.length;k++)db[k].setAttribute("aria-current",k===i?"true":"false");
+document.querySelectorAll(".capx").forEach(function(p){p.hidden=p.id!==sl[i].getAttribute("data-cap")})}
+function stop(){if(t){clearInterval(t);t=null}}
+function play(){stop();if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;t=setInterval(function(){go(i+1)},DELAY)}
+c.querySelector(".prev").onclick=function(){go(i-1);play()};
+c.querySelector(".next").onclick=function(){go(i+1);play()};
+c.addEventListener("mouseenter",stop);c.addEventListener("mouseleave",play);
+c.addEventListener("focusin",stop);c.addEventListener("focusout",play);
+c.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){go(i-1);play()}else if(e.key==="ArrowRight"){go(i+1);play()}});
+var x0=null;c.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+c.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));play()}});
+document.addEventListener("visibilitychange",function(){document.hidden?stop():play()});
+go(0);play();})();
 </script>
 </body>
 </html>
