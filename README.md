@@ -13,7 +13,7 @@ A free screenshot and annotation tool for Windows, created by Genuine IT Solutio
 - 10 annotation and HEX tools
 - 1-click WhatsApp and Gmail share
 
-Download from the website (Home or Products page). If Windows shows a warning, click **More info** and then **Run anyway**.
+Download the ZIP from the website (Home or Products page), extract it, then run the program. If Windows shows a warning, click **More info** and then **Run anyway**.
 
 ## Folder structure
 
@@ -21,7 +21,7 @@ Download from the website (Home or Products page). If Windows shows a warning, c
 | --- | --- |
 | `index.html` | The whole website (single page) |
 | `images/` | Banners and pictures used on the site |
-| `downloads/` | Pro_Genuine_Snap_v2_18.exe |
+| `downloads/` | ProGenuineSnap_v2.18.zip (the .exe and all its related files, zipped) |
 | `CNAME` | Custom domain for GitHub Pages |
 
 ## How to update
@@ -34,5 +34,5 @@ Download from the website (Home or Products page). If Windows shows a warning, c
 
 Mr. Sachin S. Chavan
 Richmond Park, A-402, Near Thopte Lawns, Rahatani, Pune 411017
-Phone: +91 72185 11093
+Phone: +91 96046 01093 / +91 72185 11093
 Email: genuineitsolution@gmail.com
